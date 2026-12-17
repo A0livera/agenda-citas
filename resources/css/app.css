@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/tailwind.blade.php';
+
+@theme {
+    --font-sans: 'Segoe UI', system-ui, sans-serif;
+    --color-tinta: #22252e;
+    --color-marca: #86284f;
+    --color-marca-oscuro: #661b3a;
+    --color-marca-claro: #f9edf2;
+}
+
+@layer components {
+    .boton {
+        @apply inline-flex cursor-pointer items-center justify-center rounded-lg bg-marca px-5 py-2.5 font-semibold text-white hover:bg-marca-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca;
+    }
+
+    .boton-borde {
+        @apply inline-flex cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca;
+    }
+
+    .campo {
+        @apply mt-1 block w-full rounded-lg border border-slate-400 bg-white px-3 py-2.5 focus:border-marca focus:outline-2 focus:outline-marca;
+    }
+}
