@@ -2,11 +2,14 @@
 
 namespace App\Services;
 
+use App\Enums\EstadoCita;
+use App\Mail\AvisoCita;
 use App\Models\Cita;
 use App\Models\Servicio;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * Reglas de la agenda: qué horarios están libres y cómo se reserva uno.
@@ -68,7 +71,7 @@ class Agenda
      */
     public function reservar(Servicio $servicio, CarbonImmutable $inicio, array $cliente): Cita
     {
-        return Cache::lock('agenda:reservar', 10)->block(5, function () use ($servicio, $inicio, $cliente) {
+        $cita = Cache::lock('agenda:reservar', 10)->block(5, function () use ($servicio, $inicio, $cliente) {
             $libre = $this->horariosLibres($servicio, $inicio)
                 ->contains(fn (CarbonImmutable $hora) => $hora->equalTo($inicio));
 
@@ -82,6 +85,31 @@ class Agenda
                 'fin' => $inicio->addMinutes($servicio->duracion_minutos),
             ]);
         });
+
+        $this->avisar($cita);
+
+        return $cita;
+    }
+
+    /**
+     * Cambia el estado y avisa a la persona. Devuelve false si el cambio no
+     * está permitido.
+     */
+    public function cambiarEstado(Cita $cita, EstadoCita $nuevo): bool
+    {
+        if (! $cita->estado->puedeCambiarA($nuevo)) {
+            return false;
+        }
+
+        $cita->update(['estado' => $nuevo]);
+        $this->avisar($cita);
+
+        return true;
+    }
+
+    private function avisar(Cita $cita): void
+    {
+        Mail::to($cita->correo)->queue(new AvisoCita($cita, $cita->estado));
     }
 
     public function ultimaFecha(): CarbonImmutable
