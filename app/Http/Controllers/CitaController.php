@@ -37,13 +37,13 @@ class CitaController extends Controller
         return view('citas.show', ['cita' => $cita->load('servicio')]);
     }
 
-    public function cancelar(Cita $cita): RedirectResponse
+    public function cancelar(Cita $cita, Agenda $agenda): RedirectResponse
     {
         if (! $cita->puedeCancelarse()) {
             return back()->withErrors(['cita' => 'Esta cita ya no se puede cancelar.']);
         }
 
-        $cita->update(['estado' => EstadoCita::Cancelada]);
+        $agenda->cambiarEstado($cita, EstadoCita::Cancelada);
 
         return back()->with('aviso', 'Cancelaste tu cita.');
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\EstadoCita;
 use App\Models\Cita;
+use App\Services\Agenda;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -31,16 +32,14 @@ class PanelController extends Controller
         ]);
     }
 
-    public function update(Request $request, Cita $cita): RedirectResponse
+    public function update(Request $request, Cita $cita, Agenda $agenda): RedirectResponse
     {
         $datos = $request->validate(['estado' => ['required', Rule::enum(EstadoCita::class)]]);
         $nuevo = EstadoCita::from($datos['estado']);
 
-        if (! $cita->estado->puedeCambiarA($nuevo)) {
+        if (! $agenda->cambiarEstado($cita, $nuevo)) {
             return back()->withErrors(['estado' => 'Ese cambio de estado no está permitido.']);
         }
-
-        $cita->update(['estado' => $nuevo]);
 
         return back()->with('aviso', "La cita de {$cita->nombre} quedó {$nuevo->value}.");
     }
