@@ -10,6 +10,8 @@ Es un proyecto de demostración: el negocio, los clientes y las citas son fictic
 
 ![Panel con las próximas citas](docs/panel.jpg)
 
+![Lista de servicios con botones para editarlos y desactivarlos](docs/servicios.jpg)
+
 ## Qué hace
 
 - Calcula los horarios libres según la duración del servicio, el horario de atención y las citas que ya existen.
