@@ -23,4 +23,7 @@ return [
     // Hasta cuántos días en el futuro se puede reservar.
     'dias_maximos' => (int) env('AGENDA_DIAS_MAXIMOS', 30),
 
+    // Sitio público de prueba: carga datos ficticios y avisa a los visitantes.
+    'demostracion' => (bool) env('AGENDA_DEMOSTRACION', false),
+
 ];

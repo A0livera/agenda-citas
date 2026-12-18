@@ -44,3 +44,23 @@ jobs:
 
       - name: Ejecutar las pruebas
         run: php artisan test
+
+  imagen:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir la imagen de la demostración
+        run: docker build -t agenda-citas .
+
+      - name: Arrancar y comprobar la demostración
+        run: |
+          docker run -d --name demo --memory 512m -e PORT=10000 -p 10000:10000 agenda-citas
+          curl --silent --fail --retry 30 --retry-delay 1 --retry-all-errors --output /dev/null http://localhost:10000/up || { docker logs demo; exit 1; }
+          curl --silent --fail http://localhost:10000/ | tee inicio.html | grep 'Demostración pública'
+          grep 'Corte de cabello' inicio.html
+          curl --silent --fail --output /dev/null "http://localhost:10000$(grep -o '/build/assets/[^"]*\.css' inicio.html | head -1)"
+          pagina=$(curl --silent --fail --cookie-jar galletas http://localhost:10000/login)
+          token=$(echo "$pagina" | grep -o 'name="_token" value="[^"]*' | head -1 | cut -d'"' -f4)
+          curl --silent --fail --location --cookie galletas --cookie-jar galletas --data-urlencode "_token=$token" --data-urlencode email=demo@example.com --data-urlencode password=password http://localhost:10000/login | grep 'Próximas citas'

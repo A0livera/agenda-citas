@@ -37,13 +37,17 @@ php artisan db:seed
 php artisan serve
 ```
 
-Abre <http://localhost:8000>. Para entrar al panel usa `demo@example.com` y la contraseña `password`. Esa cuenta es solo para uso local: los datos de demostración no se cargan en producción.
+Abre <http://localhost:8000>. Para entrar al panel usa `demo@example.com` y la contraseña `password`. Esa cuenta es solo para uso local: los datos de demostración no se cargan en producción, salvo en la demostración en línea.
 
 Los correos no salen de tu equipo: se escriben en `storage/logs/laravel.log`. Para procesarlos, ejecuta en otra terminal:
 
 ```bash
 php artisan queue:work
 ```
+
+## Demostración en línea
+
+El repositorio incluye lo necesario para publicar una demostración gratuita en [Render](https://render.com): `Dockerfile` y `render.yaml`. Cada arranque crea una base nueva con datos ficticios, y los correos no se envían. No sirve para guardar citas reales.
 
 ## Cómo está organizado
 

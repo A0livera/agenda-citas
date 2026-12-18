@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(Agenda $agenda): void
     {
-        // La cuenta de demostración tiene una contraseña pública.
-        if (app()->isProduction()) {
+        // La cuenta tiene una contraseña pública: solo vale para una demostración.
+        if (app()->isProduction() && ! config('agenda.demostracion')) {
             throw new RuntimeException('Los datos de demostración no se cargan en producción.');
         }
 
