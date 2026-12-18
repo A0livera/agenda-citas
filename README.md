@@ -17,6 +17,7 @@ Es un proyecto de demostración: el negocio, los clientes y las citas son fictic
 - Da a cada cita un enlace privado para consultarla o cancelarla, sin crear una cuenta.
 - Avisa por correo al recibir, confirmar o cancelar una cita.
 - Permite filtrar, confirmar y cancelar citas desde un panel con inicio de sesión.
+- Permite crear, editar y desactivar servicios desde el mismo panel, sin perder las citas ya reservadas.
 
 ## Tecnologías
 
@@ -49,7 +50,7 @@ php artisan queue:work
 | [`app/Services/Agenda.php`](app/Services/Agenda.php) | Cálculo de horarios libres y reserva |
 | [`app/Enums/EstadoCita.php`](app/Enums/EstadoCita.php) | Estados de una cita y cambios permitidos |
 | [`config/agenda.php`](config/agenda.php) | Horario de atención y límites para reservar |
-| [`tests/Feature`](tests/Feature) | Pruebas de la agenda, las reservas y el panel |
+| [`tests/Feature`](tests/Feature) | Pruebas de la agenda, las reservas, los avisos y el panel |
 
 ### Tres decisiones de diseño
 
@@ -69,7 +70,7 @@ php artisan test
 
 - Recordatorio por correo un día antes de la cita
 - Varias personas atendiendo a la vez
-- Administrar servicios y horarios desde el panel
+- Administrar el horario de atención desde el panel
 
 ## Licencia
 
