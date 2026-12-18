@@ -4,6 +4,8 @@
 
 Aplicación web para reservar citas en línea. La persona elige un servicio, ve solo los horarios libres y solicita su cita; el negocio la confirma o la cancela desde un panel.
 
+**[Probar la demostración en línea](https://agenda-citas-inmv.onrender.com)**. Si lleva un rato sin visitas, puede tardar cerca de un minuto en abrir.
+
 Es un proyecto de demostración: el negocio, los clientes y las citas son ficticios.
 
 ![Página para elegir horario y escribir los datos](docs/reservar.jpg)
