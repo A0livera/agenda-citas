@@ -23,7 +23,7 @@
             @else
                 <div class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
                     @foreach ($horarios as $hora)
-                        <label class="cursor-pointer rounded-lg border border-slate-300 py-2.5 text-center font-medium hover:border-marca has-checked:border-marca has-checked:bg-marca has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
+                        <label class="cursor-pointer rounded-lg border border-slate-300 bg-white py-2.5 text-center font-medium hover:border-marca has-checked:border-marca has-checked:bg-marca has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
                             <input type="radio" name="inicio" required class="sr-only"
                                 value="{{ $hora->format('Y-m-d H:i') }}" @checked(old('inicio') === $hora->format('Y-m-d H:i'))>
                             {{ $hora->format('H:i') }}
