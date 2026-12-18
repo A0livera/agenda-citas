@@ -32,6 +32,14 @@ class DemostracionTest extends TestCase
         $this->assertGreaterThan(0, Cita::count());
     }
 
+    public function test_la_portada_ofrece_whatsapp_si_esta_configurado(): void
+    {
+        $this->get(route('inicio'))->assertSee('href="https://wa.me/'.config('agenda.whatsapp').'?text=', false);
+
+        config(['agenda.whatsapp' => '']);
+        $this->get(route('inicio'))->assertDontSee('wa.me');
+    }
+
     public function test_solo_la_demostracion_muestra_el_aviso_y_la_cuenta(): void
     {
         $this->get(route('inicio'))->assertDontSee('Demostración pública');

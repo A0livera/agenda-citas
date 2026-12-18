@@ -18,4 +18,14 @@
             <li class="py-10 text-slate-600">Todavía no hay servicios disponibles.</li>
         @endforelse
     </ul>
+
+    @if (config('agenda.whatsapp'))
+        <section class="mt-14 rounded-lg bg-marca-claro p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+            <div>
+                <h2 class="text-2xl font-bold">¿Quieres una agenda así para tu negocio?</h2>
+                <p class="mt-1 text-slate-700">Cuéntame qué servicios ofreces y la adapto a tu horario.</p>
+            </div>
+            <x-whatsapp :numero="config('agenda.whatsapp')" mensaje="Hola, Ana. Vi tu agenda de citas y quiero algo así para mi negocio." class="boton mt-5 shrink-0 sm:mt-0" />
+        </section>
+    @endif
 </x-layout>

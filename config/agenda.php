@@ -23,6 +23,10 @@ return [
     // Hasta cuántos días en el futuro se puede reservar.
     'dias_maximos' => (int) env('AGENDA_DIAS_MAXIMOS', 30),
 
+    // WhatsApp que se ofrece en la portada, con el código del país y sin signos.
+    // Vacío, no se muestra.
+    'whatsapp' => env('AGENDA_WHATSAPP', '50497043826'),
+
     // Sitio público de prueba: carga datos ficticios y avisa a los visitantes.
     'demostracion' => (bool) env('AGENDA_DEMOSTRACION', false),
 
