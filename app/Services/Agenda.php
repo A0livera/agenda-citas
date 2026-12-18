@@ -112,6 +112,14 @@ class Agenda
         Mail::to($cita->correo)->queue(new AvisoCita($cita, $cita->estado));
     }
 
+    /** Minutos del tramo de atención más largo de la semana. */
+    public function duracionMaxima(): int
+    {
+        return (int) collect(config('agenda.horario'))
+            ->flatten(1)
+            ->max(fn (array $tramo) => CarbonImmutable::parse($tramo[0])->diffInMinutes(CarbonImmutable::parse($tramo[1])));
+    }
+
     public function ultimaFecha(): CarbonImmutable
     {
         return CarbonImmutable::today()->addDays(config('agenda.dias_maximos'));

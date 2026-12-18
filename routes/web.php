@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CitaController;
 use App\Http\Controllers\PanelController;
+use App\Http\Controllers\PanelServicioController;
 use App\Http\Controllers\ServicioController;
 use App\Http\Controllers\SesionController;
 use Illuminate\Support\Facades\Route;
@@ -24,4 +25,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [SesionController::class, 'destroy'])->name('logout');
     Route::get('/panel', [PanelController::class, 'index'])->name('panel');
     Route::patch('/panel/citas/{cita}', [PanelController::class, 'update'])->name('panel.citas.update');
+
+    Route::prefix('/panel/servicios')->name('panel.servicios.')->controller(PanelServicioController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/nuevo', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{servicio}/editar', 'edit')->name('edit');
+        Route::put('/{servicio}', 'update')->name('update');
+        Route::patch('/{servicio}/activo', 'cambiarActivo')->name('activo');
+    });
 });

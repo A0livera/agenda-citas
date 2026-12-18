@@ -8,7 +8,15 @@ return [
     'enum' => 'El valor de :attribute no es válido.',
     'regex' => 'El formato de :attribute no es válido.',
     'string' => 'El campo :attribute debe ser texto.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'numeric' => 'El campo :attribute debe ser un número.',
+    'decimal' => 'El campo :attribute admite hasta dos decimales.',
+    'boolean' => 'El valor de :attribute no es válido.',
+    'min' => [
+        'numeric' => 'El campo :attribute debe ser :min o más.',
+    ],
     'max' => [
+        'numeric' => 'El campo :attribute debe ser :max o menos.',
         'string' => 'El campo :attribute no puede tener más de :max caracteres.',
     ],
 
@@ -18,6 +26,8 @@ return [
 
     'attributes' => [
         'inicio' => 'horario',
+        'descripcion' => 'descripción',
+        'duracion_minutos' => 'duración',
         'telefono' => 'teléfono',
         'email' => 'correo',
         'password' => 'contraseña',
