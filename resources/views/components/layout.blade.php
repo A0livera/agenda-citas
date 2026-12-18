@@ -8,6 +8,11 @@
     @vite('resources/css/app.css')
 </head>
 <body class="flex min-h-screen flex-col bg-white text-tinta antialiased">
+    @if (config('agenda.demostracion'))
+        <p class="bg-amber-100 px-5 py-2.5 text-center text-sm font-medium text-amber-900">
+            Demostración pública: no escribas datos reales. Todo se borra cada cierto tiempo.
+        </p>
+    @endif
     <header class="border-b border-slate-200">
         <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4" aria-label="Principal">
             <a href="{{ route('inicio') }}" class="text-lg font-bold text-marca">{{ config('app.name') }}</a>
